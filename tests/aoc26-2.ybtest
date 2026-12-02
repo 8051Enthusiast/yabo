@@ -1,0 +1,73 @@
+====[ source code ]====
+
+import math
+
+def f(acc: int, g: (int) -> int) = {
+  case
+  | a: if u8 is 'a'..'z'
+    let b = (a ^ 3) % 6
+    let c = b / 2 + (b & 1) * 3
+    let d = (c - (acc % 6)) + 5
+    return: f(acc + g(d) + 1, g)
+  | let return = acc - 5
+  \
+}
+
+export
+fun ~test = {
+  case
+  | if /a: /
+    let g = <x> x % 6
+  | if /b: /
+    let g = math.min(5, ..)
+  \
+  return: f(5, g)
+}
+
+====[ text 1 ]====
+a: obbvb
+
+====[ output 1 ]====
+16
+
+====[ text 2 ]====
+a: roygbv
+
+====[ output 2 ]====
+11
+
+====[ text 3 ]====
+a: vbgyor
+
+====[ output 3 ]====
+30
+
+====[ text 4 ]====
+a: vvvvvv
+
+====[ output 4 ]====
+35
+
+====[ text 5 ]====
+b: rybryb
+
+====[ output 5 ]====
+32
+
+====[ text 6 ]====
+b: vrvbvg
+
+====[ output 6 ]====
+33
+
+====[ text 7 ]====
+b: groovyyoyo
+
+====[ output 7 ]====
+55
+
+====[ text 8 ]====
+b: roygbvroygbvroygbv
+
+====[ output 8 ]====
+103
