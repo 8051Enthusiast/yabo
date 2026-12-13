@@ -155,6 +155,7 @@ impl<'a, 'intern> TypingContext<'a, 'intern> {
                 hir::TypePrimitive::Int => self.infctx.int(),
                 hir::TypePrimitive::Bit => self.infctx.bit(),
                 hir::TypePrimitive::Char => self.infctx.char(),
+                hir::TypePrimitive::Unit => self.infctx.unit(),
             },
             ExprHead::Niladic(hir::TypeAtom::ParserDef(pd)) => {
                 self.resolve_type_expr_parserdef_ref(pd, span, id)?

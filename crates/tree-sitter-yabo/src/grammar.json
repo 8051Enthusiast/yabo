@@ -2710,6 +2710,10 @@
         {
           "type": "STRING",
           "value": "char"
+        },
+        {
+          "type": "STRING",
+          "value": "unit"
         }
       ]
     },

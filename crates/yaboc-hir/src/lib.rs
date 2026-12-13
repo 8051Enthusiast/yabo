@@ -891,6 +891,7 @@ pub enum TypePrimitive {
     Int,
     Bit,
     Char,
+    Unit,
 }
 
 #[derive(Clone, Hash, PartialEq, Eq, Debug)]

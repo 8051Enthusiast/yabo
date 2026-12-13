@@ -419,7 +419,7 @@ module.exports = grammar({
     _literal: ($) =>
       choice($._int_literal, $.bool_literal, $.regex_literal, $.string_literal),
     _int_literal: ($) => choice($.number_literal, $.char_literal),
-    primitive_type: ($) => choice("int", "bit", "char"),
+    primitive_type: ($) => choice("int", "bit", "char", "unit"),
     byte_slice: ($) => prec(PREC.BYTE_SLICE, "~"),
     single: ($) => "~",
     rule: ($) => /\\|\|/,

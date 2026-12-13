@@ -1,0 +1,6 @@
+====[ source code ]====
+
+def returns_unit: unit = {}
+
+def does_not_return_unit: unit = {let return = 4}
+#~^ error[507] expected unit, but got int

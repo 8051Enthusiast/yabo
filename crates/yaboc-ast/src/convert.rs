@@ -1076,6 +1076,7 @@ fn primitive_type(db: &dyn Asts, fd: FileId, c: TreeCursor) -> ParseResult<TypeP
         "int" => TypePrimitive::Int,
         "bit" => TypePrimitive::Bit,
         "char" => TypePrimitive::Char,
+        "unit" => TypePrimitive::Unit,
         otherwise => panic!("Unknown type primitive: {otherwise}"),
     })
 }

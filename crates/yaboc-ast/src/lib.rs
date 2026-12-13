@@ -161,6 +161,7 @@ pub enum TypePrimitive {
     Int,
     Bit,
     Char,
+    Unit,
 }
 
 impl From<ParserDefRef> for TypeAtom {

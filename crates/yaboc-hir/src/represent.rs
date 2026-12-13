@@ -124,6 +124,7 @@ impl<DB: Hirs + ?Sized> DatabasedDisplay<DB> for TypePrimitive {
             TypePrimitive::Int => write!(f, "<int>"),
             TypePrimitive::Bit => write!(f, "<bit>"),
             TypePrimitive::Char => write!(f, "<char>"),
+            TypePrimitive::Unit => write!(f, "<unit>"),
         }
     }
 }
