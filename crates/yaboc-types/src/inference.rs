@@ -584,6 +584,10 @@ impl<'intern, TR: TypeResolver<'intern>> InferenceContext<'intern, TR> {
         let char = InferenceType::Primitive(PrimitiveType::Char);
         self.intern_infty(char)
     }
+    pub fn unit(&mut self) -> InfTypeId<'intern> {
+        let unit = InferenceType::Primitive(PrimitiveType::Unit);
+        self.intern_infty(unit)
+    }
     pub fn bit(&mut self) -> InfTypeId<'intern> {
         let bit = InferenceType::Primitive(PrimitiveType::Bit);
         self.intern_infty(bit)

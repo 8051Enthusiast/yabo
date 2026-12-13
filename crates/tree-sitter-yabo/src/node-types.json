@@ -3378,6 +3378,10 @@
     "named": false
   },
   {
+    "type": "unit",
+    "named": false
+  },
+  {
     "type": "{",
     "named": false
   },
