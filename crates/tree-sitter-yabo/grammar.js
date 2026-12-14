@@ -266,32 +266,32 @@ module.exports = grammar({
       ),
     binary_expression: ($) => {
       const table = [
-        ["..<", PREC.RANGE],
-        ["then", PREC.THEN],
-        ["else", PREC.ELSE],
-        ["|>", PREC.PARSE],
-        ["+", PREC.ADD],
-        ["-", PREC.ADD],
-        ["*", PREC.MULTIPLY],
-        ["/", PREC.MULTIPLY],
-        ["%", PREC.MULTIPLY],
-        ["⊙", PREC.MULTIPLY],
-        ["<<", PREC.SHIFT],
-        [">>", PREC.SHIFT],
-        ["==", PREC.COMPARE],
-        ["!=", PREC.COMPARE],
-        [">", PREC.COMPARE],
-        [">=", PREC.COMPARE],
-        ["<=", PREC.COMPARE],
-        ["<", PREC.COMPARE],
-        ["|", PREC.OR],
-        ["^", PREC.XOR],
-        ["&", PREC.AND],
+        ["..<", PREC.RANGE, prec.left],
+        ["then", PREC.THEN, prec.left],
+        ["else", PREC.ELSE, prec.left],
+        ["|>", PREC.PARSE, prec.left],
+        ["+", PREC.ADD, prec.left],
+        ["-", PREC.ADD, prec.left],
+        ["*", PREC.MULTIPLY, prec.left],
+        ["/", PREC.MULTIPLY, prec.left],
+        ["%", PREC.MULTIPLY, prec.left],
+        ["⊙", PREC.MULTIPLY, prec.left],
+        ["<<", PREC.SHIFT, prec.left],
+        [">>", PREC.SHIFT, prec.left],
+        ["==", PREC.COMPARE, prec.right],
+        ["!=", PREC.COMPARE, prec.right],
+        [">", PREC.COMPARE, prec.right],
+        [">=", PREC.COMPARE, prec.right],
+        ["<=", PREC.COMPARE, prec.right],
+        ["<", PREC.COMPARE, prec.right],
+        ["|", PREC.OR, prec.left],
+        ["^", PREC.XOR, prec.left],
+        ["&", PREC.AND, prec.left],
       ];
 
       const regular_ops = choice(
-        ...table.map(([operator, precedence]) => {
-          return prec.left(
+        ...table.map(([operator, precedence, assoc]) => {
+          return assoc(
             precedence,
             seq(
               field("left", $._expression),

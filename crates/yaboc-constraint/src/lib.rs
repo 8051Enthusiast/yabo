@@ -484,17 +484,18 @@ mod tests {
     fn backtrack_dep() {
         let ctx = Context::<ConstraintTestDatabase>::mock(
             r#"
-            def backtrack_is(x: int) = x if 0 then [1] else [2]
-            def backtrack_if(x: int) = when?(x == 0) then [1] else [2]
+            def backtrack_if(x: int) = x if 0 then [1] else [2]
+            def backtrack_eq(x: int) = (x == 0) then [1] else [2]
             def backtrack_field(x: int) = (let y = x if 0)?.y then [1] else [2]
             "#,
         );
-        for parser_name in ["backtrack_is", "backtrack_if", "backtrack_field"] {
+        for parser_name in ["backtrack_if", "backtrack_eq", "backtrack_field"] {
             let parser = ctx.parser(parser_name);
             let len = ctx.db.fun_len(parser);
             let Val::Static(1, deps) = len else {
                 panic!("got unexpected {:?} in {parser_name}", len)
             };
+            eprintln!("{:?}", deps);
             assert!(deps.has_val(0));
         }
     }

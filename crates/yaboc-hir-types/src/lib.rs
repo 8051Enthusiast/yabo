@@ -318,7 +318,6 @@ impl<'a, 'intern> TypingContext<'a, 'intern> {
         use ValBinOp::*;
         let expr_ref = expr.take_ref();
         let int = self.infctx.int();
-        let bit = self.infctx.bit();
         let expr = expr_ref.try_scan(|(expr, idx)| -> Result<_, SpannedTypeError> {
             let span = IndirectSpan::new(id.0, *idx);
             let spanned = |x| SpannedTypeError::new(x, span);
@@ -326,15 +325,10 @@ impl<'a, 'intern> TypingContext<'a, 'intern> {
             Ok(match expr {
                 ExprHead::Dyadic(op, [&left, &right]) => match op {
                     And | Xor | Or | ShiftR | ShiftL | Minus | Plus | Div | Modulo | Mul
-                    | ClMul => {
+                    | ClMul | LesserEq | Lesser | GreaterEq | Greater | Uneq | Equals => {
                         constrain(left, int)?;
                         constrain(right, int)?;
                         int
-                    }
-                    LesserEq | Lesser | GreaterEq | Greater | Uneq | Equals => {
-                        constrain(left, int)?;
-                        constrain(right, int)?;
-                        bit
                     }
                     Else => self.infctx.one_of(&[left, right]).map_err(spanned)?,
                     Then => right,

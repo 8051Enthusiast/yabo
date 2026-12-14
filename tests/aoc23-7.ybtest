@@ -3,7 +3,7 @@ import text
 import aoc
 
 fun ~match(f: int) = {
-  r: ~, let return = when?(f == r) then 1 else 0
+  r: ~, let return = (f == r) then 1 else 0
 }
 
 fun ~match_count(f: int, len: int) = [len]match(f) |> aoc.summap(~ is !eof)
@@ -64,7 +64,7 @@ fun ~play = {
 
 fun ~higher_count(score: int) = aoc.summap({
   p: if play is !eof
-  let return = when?(score >= p.score) then 1 else 0
+  let return = (score >= p.score) then 1 else 0
 })
 
 fun ~total_win(input: []u8) = aoc.summap({

@@ -5,10 +5,6 @@ fun []t ~> assert[t](big: bit) = {
 
 # Fails if the argument is false.
 # Useful for writing if-statement-like expressions.
-# Example:
-# ```
-# fun fib(n: int) = when?(n < 2) then n else (fib(n - 1) + fib(n - 2))
-# ```
 fun when(cond: bit) = cond if true
 
 # Applies a function `f` `n` times to an initial `value`
@@ -62,29 +58,41 @@ fun []T ~> repeat[T, R](p: []T ~> R) = {
   \
 }
 
+# Reifies backtracking by returning a boolean indicating whether `p` backtracks
+fun bool[T](p: () -> T) = p?() then true else false
+
+# Does not backtrack iff p backtracks
+fun not(p: () -> unit) = bool(p) if false then ()
+
 # Returns whether `p` evaluated on any input element is true
-fun []T ~> any[T](p: (T) -> bit) = {
+fun []T ~> anyp[T](p: (T) -> bit) = {
   case
   | x: if ~ is !eof
     case
-    | return: p(x) if false then any(p)
+    | return: p(x) if false then anyp(p)
     | [..], let return = true
     \
   | let return = false
   \
 }
 
+# Backtracks if `p` backtracks on any input element
+fun []T ~> any[T, R](p: (T) -> R) = {if anyp(<t> bool(<> p?(t))) is true}
+
 # Returns whether `p` is always true when evaluated on all input elements
-fun []T ~> all[T](p: (T) -> bit) = {
+fun []T ~> allp[T](p: (T) -> bit) = {
   case
   | x: if ~ is !eof
     case
-    | return: p(x) if true then all(p)
+    | return: p(x) if true then allp(p)
     | [..], let return = false
     \
   | let return = true
   \
 }
+
+# Backtracks if `p` backtracks on all input elements
+fun []T ~> all[T, R](p: (T) -> R) = {if allp(<t> bool(<> p?(t))) is true}
 
 
 # =============== inttypes ===============
@@ -199,6 +207,6 @@ fun []A ~> index[A](idx: int): A = {
 
 fun []int ~> start_with(rhs: []int) = {
   lhs: [rhs.sizeof]
-  let is_equal = range(0, rhs.sizeof) ~> all(<i> lhs.[i] == rhs.[i])
+  let is_equal = range(0, rhs.sizeof) ~> allp(<i> bool(<> lhs.[i] == rhs.[i]))
   let return = when?(is_equal) then lhs
 }

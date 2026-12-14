@@ -298,12 +298,12 @@ impl CallMeta {
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum MirInstr {
-    IntBin(PlaceRef, IntBinOp, PlaceRef, PlaceRef),
-    IntUn(PlaceRef, IntUnOp, PlaceRef),
-    Comp(PlaceRef, Comp, PlaceRef, PlaceRef),
     ConstVal(PlaceRef, Val),
     ConstBytes(PlaceRef, Vec<u8>),
     SetDiscriminant(PlaceRef, ChoiceId, usize),
+    IntBin(PlaceRef, IntBinOp, PlaceRef, PlaceRef),
+    IntUn(PlaceRef, IntUnOp, PlaceRef),
+    Comp(PlaceRef, Comp, PlaceRef, PlaceRef, ControlFlow),
     Range(PlaceRef, PlaceRef, PlaceRef, ControlFlow),
     GetAddr(PlaceRef, PlaceRef, ControlFlow),
     ApplyArgs(PlaceRef, PlaceRef, Box<[(PlaceRef, bool)]>, ControlFlow),
@@ -344,6 +344,7 @@ impl MirInstr {
                 | MirInstr::EvalFun(..)
                 | MirInstr::Span(..)
                 | MirInstr::Range(..)
+                | MirInstr::Comp(..)
         )
     }
     pub fn control_flow(&self) -> Option<ControlFlow> {
@@ -364,10 +365,10 @@ impl MirInstr {
             | MirInstr::Copy(_, _, control_flow)
             | MirInstr::EvalFun(_, _, _, Some(control_flow))
             | MirInstr::Span(.., control_flow)
+            | MirInstr::Comp(_, _, _, _, control_flow)
             | MirInstr::Range(.., control_flow) => Some(*control_flow),
             MirInstr::IntBin(_, _, _, _)
             | MirInstr::IntUn(_, _, _)
-            | MirInstr::Comp(_, _, _, _)
             | MirInstr::ConstVal(_, _)
             | MirInstr::ConstBytes(_, _)
             | MirInstr::SetDiscriminant(_, _, _)
@@ -420,9 +421,11 @@ impl MirInstr {
             MirInstr::Range(ret, start, end, control_flow) => {
                 MirInstr::Range(*ret, *start, *end, control_flow.map_bb(f))
             }
+            MirInstr::Comp(ret, comp, lhs, rhs, control_flow) => {
+                MirInstr::Comp(*ret, *comp, *lhs, *rhs, control_flow.map_bb(f))
+            }
             MirInstr::IntBin(_, _, _, _)
             | MirInstr::IntUn(_, _, _)
-            | MirInstr::Comp(_, _, _, _)
             | MirInstr::ConstVal(_, _)
             | MirInstr::ConstBytes(_, _)
             | MirInstr::SetDiscriminant(_, _, _)
@@ -982,8 +985,28 @@ impl FunctionWriter {
         self.append_ins(MirInstr::IntUn(target, op, arg));
     }
 
-    pub fn comp(&mut self, target: PlaceRef, op: Comp, left: PlaceRef, right: PlaceRef) {
-        self.append_ins(MirInstr::Comp(target, op, left, right));
+    pub fn comp(
+        &mut self,
+        target: PlaceRef,
+        op: Comp,
+        left: PlaceRef,
+        right: PlaceRef,
+        backtrack: BBRef,
+    ) {
+        let new_block = self.new_bb();
+        self.fun.bb_mut(self.current_bb).append_ins(MirInstr::Comp(
+            target,
+            op,
+            left,
+            right,
+            ControlFlow {
+                next: new_block,
+                backtrack: Some(backtrack),
+                error: None,
+                eof: None,
+            },
+        ));
+        self.set_bb(new_block);
     }
 
     pub fn len_call(&mut self, fun: PlaceRef, ret: PlaceRef, exc: ExceptionRetreat) {

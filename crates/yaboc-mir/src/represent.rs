@@ -155,8 +155,8 @@ impl<DB: Mirs + ?Sized> DatabasedDisplay<(&Function, &DB)> for MirInstr {
             MirInstr::IntUn(target, op, right) => {
                 dbwrite!(f, db, "{} = {} {}", target, op, right)
             }
-            MirInstr::Comp(target, op, left, right) => {
-                dbwrite!(f, db, "{} = {} {}, {}", target, op, left, right)
+            MirInstr::Comp(target, op, left, right, cont) => {
+                dbwrite!(f, db, "{} = {} {}, {}, {}", target, op, left, right, cont)
             }
             MirInstr::ConstVal(target, val) => {
                 dbwrite!(f, db, "{} = const ", target)?;

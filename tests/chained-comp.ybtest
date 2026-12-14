@@ -1,0 +1,32 @@
+====[ source code ]====
+export
+fun ~test = {
+  a: ~
+  b: ~
+  c: ~
+  let return = (a < b < c) then true else false
+}
+
+====[ binary 1 ]====
+00 01 02
+
+====[ output 1 ]====
+true
+
+====[ binary 2 ]====
+01 01 02
+
+====[ output 2 ]====
+false
+
+====[ binary 3 ]====
+01 02 02
+
+====[ output 3 ]====
+false
+
+====[ binary 4 ]====
+01 01 01
+
+====[ output 4 ]====
+false

@@ -20,7 +20,7 @@ fun apply[T](x: bit, f: []int ~> T) = arr(x) ~> f
 export
 fun ~test = {
   x: ~
-  let s = x >= 2
+  let s = bool(<> x >= 2)
   let return = apply(s, op(x))
 }
 

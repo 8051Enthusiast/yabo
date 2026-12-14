@@ -11,7 +11,7 @@ fun ~digit(base: int) = {
   | let value = 10 + x if 0x41..0x5a - 0x41
   | let value = 10 + x if 0x61..0x7a - 0x61
   \
-  if assert(base > value)
+  if pure(base > value)
   let return = value
 }
 

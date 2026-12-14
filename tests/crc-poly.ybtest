@@ -9,7 +9,7 @@ fun mod_inv(m: int) = (
   apply_n(5 - 2, double, inv4)
 )
 
-fun is_primitive_deg31(p: int) = when?(p & 0x80000001 != 0x80000001) then false else (
+fun is_primitive_deg31(p: int) = (p & 0x80000001 != 0x80000001) then false else (
   let power = p >> 1
   let barret = mod_inv(p)
   let square = <x> (
@@ -17,7 +17,7 @@ fun is_primitive_deg31(p: int) = when?(p & 0x80000001 != 0x80000001) then false 
     let quotient = (s ⊙ barret) & mask()
     (s ^ quotient ⊙ p) >> 31
   )
-  apply_n(31 - 5, square, power) == 1 << 30
+  bool(<> apply_n(31 - 5, square, power) == 1 << 30)
 )
 
 # checks whether 32-deg polynomial (with leading coeff omitted)

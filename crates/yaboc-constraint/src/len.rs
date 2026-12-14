@@ -296,15 +296,15 @@ impl<'a> SizeTermBuilder<'a> {
                             let res = self.push_term(Term::OpaqueBin([lhs, rhs]), src);
                             self.push_term(Term::Backtracking(res), src)
                         }
-                        ValBinOp::And
-                        | ValBinOp::Xor
-                        | ValBinOp::Or
-                        | ValBinOp::LesserEq
+                        ValBinOp::LesserEq
                         | ValBinOp::Lesser
                         | ValBinOp::GreaterEq
                         | ValBinOp::Greater
                         | ValBinOp::Uneq
-                        | ValBinOp::Equals
+                        | ValBinOp::Equals => self.push_term(Term::Backtracking(lhs), src),
+                        ValBinOp::And
+                        | ValBinOp::Xor
+                        | ValBinOp::Or
                         | ValBinOp::ShiftR
                         | ValBinOp::ShiftL
                         | ValBinOp::Div

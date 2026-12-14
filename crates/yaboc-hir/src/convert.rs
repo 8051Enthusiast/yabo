@@ -192,6 +192,9 @@ fn compare_bin_precedence(
         (Else, Else) => Ok(()),
         // associative since (a + b) - c = a + (b - c)
         (Minus, Plus) if is_lhs => Ok(()),
+        // it just chains nicely like you would expect
+        // because of right associativity
+        (Comparison!(), Comparison!()) => Ok(()),
         // distributivity
         (Else, Then) => Ok(()),
         (Plus | Minus, Mul | Div | Modulo) => Ok(()),

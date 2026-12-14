@@ -7,7 +7,7 @@ fun ~test = {
   a: if text.num
   if /, /
   b: if text.num
-  let return = math.ipow(a, b)
+  let return = math.ipow!(a, b)
 }
 
 ====[ text 1 ]====

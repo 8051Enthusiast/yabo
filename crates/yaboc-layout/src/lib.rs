@@ -1260,8 +1260,8 @@ impl<'a> AbstractDomain<'a> for ILayout<'a> {
                 | ValBinOp::GreaterEq
                 | ValBinOp::Greater
                 | ValBinOp::Uneq
-                | ValBinOp::Equals => make_layout(MonoLayout::Primitive(PrimitiveType::Bit)),
-                ValBinOp::And
+                | ValBinOp::Equals
+                | ValBinOp::And
                 | ValBinOp::Xor
                 | ValBinOp::Or
                 | ValBinOp::ShiftR

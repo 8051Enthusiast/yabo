@@ -717,6 +717,20 @@ impl<'a> ConvertExpr<'a> {
                     tail,
                 ))
             }
+            ValBinOp::LesserEq
+            | ValBinOp::Lesser
+            | ValBinOp::GreaterEq
+            | ValBinOp::Greater
+            | ValBinOp::Uneq
+            | ValBinOp::Equals => {
+                let op: Comp = op.try_into().unwrap();
+                let left = ok_some!(self.copy_if_deref(lloc, Self::no_tail(lrecurse)));
+                let right = ok_some!(self.copy_if_deref(rloc, Self::no_tail(rrecurse)));
+                let place_ref = self.unwrap_or_stack(loc);
+                self.f
+                    .comp(place_ref, op, left, right, self.retreat.backtrack);
+                self.load_undef(loc)
+            }
             ValBinOp::Else => {
                 let right_bb = self.f.new_bb();
                 let mut continue_bb = None;
@@ -747,12 +761,6 @@ impl<'a> ConvertExpr<'a> {
             | ValBinOp::And
             | ValBinOp::Xor
             | ValBinOp::Or
-            | ValBinOp::LesserEq
-            | ValBinOp::Lesser
-            | ValBinOp::GreaterEq
-            | ValBinOp::Greater
-            | ValBinOp::Uneq
-            | ValBinOp::Equals
             | ValBinOp::ShiftR
             | ValBinOp::ShiftL
             | ValBinOp::Minus
@@ -809,7 +817,8 @@ impl<'a> ConvertExpr<'a> {
                 let left = ok_some!(self.copy_if_deref(lloc, Self::no_tail(lrecurse)));
                 let right = ok_some!(self.copy_if_deref(rloc, Self::no_tail(rrecurse)));
                 let place_ref = self.unwrap_or_stack(loc);
-                self.f.comp(place_ref, op, left, right);
+                self.f
+                    .comp(place_ref, op, left, right, self.retreat.backtrack);
                 place_ref
             }
             ValBinOp::ParserApply(_) => {

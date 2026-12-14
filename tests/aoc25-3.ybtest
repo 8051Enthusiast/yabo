@@ -6,7 +6,7 @@ import aoc
 fun ~joltage_digit(n: int, clearance: int) = {
   d: if text.digit(10) is !eof
   case
-  | if when?(d > n) then parse.lookahead([clearance] is !eof)
+  | if (d > n) then parse.lookahead([clearance] is !eof)
     case
     | return: if joltage_digit(d, clearance)
     | let return = d

@@ -102,6 +102,15 @@ pub fn expr_backtrack_status(db: &dyn Dependents, expr: ExprId) -> SResult<Arc<E
                 }
                 ExprHead::Dyadic(ValBinOp::Else, [lhs, rhs]) => lhs.combine_else(*rhs),
                 ExprHead::Dyadic(ValBinOp::Then, [lhs, rhs]) => lhs.combine_then(*rhs),
+                ExprHead::Dyadic(
+                    ValBinOp::Equals
+                    | ValBinOp::Greater
+                    | ValBinOp::GreaterEq
+                    | ValBinOp::Lesser
+                    | ValBinOp::LesserEq
+                    | ValBinOp::Uneq,
+                    [lhs, rhs],
+                ) => (*lhs | *rhs).backtrack_if(true),
                 ExprHead::Dyadic(_, [lhs, rhs]) => *lhs | *rhs,
                 ExprHead::Variadic(ValVarOp::PartialApply(Origin::Compose), inner) => {
                     inner[0].combine_compose(&inner[1..])

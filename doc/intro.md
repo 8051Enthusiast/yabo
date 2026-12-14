@@ -311,6 +311,15 @@ def structure = {
 ```
 This is not required if the parser itself is a block that contains fallible expressions, as the fallibility can already be seen by looking inside the block.
 
+Another option if `if` patterns don't work are comparison operators.
+They are written like the typical `<`, `<=`, `==`, `>`, `>=` and `!=`, do not be misled though!
+These operators do not return booleans in yabo, instead they fail if the condition is not met, and return the left-hand side otherwise.
+So `5 < 4` would fail, and `4 < 5` returns 4.
+
+If you're coming from Icon you might be asking whether the operators chain properly if they return the left-hand side instead of the right-hand side.
+Luckily it works properly: `a < b < c` fails iff `a < b` and `b < c`, as the comparison operators are right-associative so that it's actually `a < (b < c)`.
+The only strangeness is that all subexpressions are always evaluated no matter which comparison fails, since we still evaluate left-to-right.
+
 Besides failing, it is also possible for a parser to error.
 An error is a condition that is not expected to happen, like a division by zero or an out-of-bounds access, and it cannot be handled.
 A fallible parser can be called with `expect` instead of `if` to turn any failing into hard errors.
@@ -444,7 +453,7 @@ There are two binary operators, `then` and `else`, that allow handling failing w
 `x if 0 then foo else bar` would evaluate `foo` if `x` is `0`, and to `bar` otherwise.
 
 As a convenience, there's also the `when` function, which fails if the argument is false:
-`when?(foo > bar) then foo else bar` would evaluate `foo` if `foo` is greater than `bar`, and to `bar` otherwise.
+`when?(cond) then foo else bar` would evaluate `foo` if `cond` is true, and to `bar` otherwise.
 
 Generics
 --------
@@ -589,8 +598,8 @@ fun square(n: int) = maybe_zero(n)?.zero else (n * n)
 
 Note also that the operator `?` to mark something as backtracking needs to be placed before the argument list if the functions would backtrack:
 ```
-fun when(condition: bit) = condition if true
-fun foo() = when?(1 == 2) then 1 else 2
+fun is_positive(n: int) = n > 0
+fun foo() = is_positive?(0) then 1 else 2
 ```
 
 Arrays
@@ -897,7 +906,7 @@ Appendix A: Overview of Expressions
 ### Precedence
 Generally, postfix operators have higher precedence than prefix operators, and prefix operators have higher precedence than binary operators.
 Integer operators have a higher precedence than comparison operators.
-Associative operators (`+`, `*`, `&`, `^`, `|`, `then`, `else`, `|>`) don't need parentheses when chained.
+Associative operators (`+`, `*`, `&`, `^`, `|`, `then`, `else`, `|>`) and comparisons (`<`, `<=`, `==`, `!=`, `>=`, `>`) don't need parentheses when chained.
 
 In most distributive operator pairs, the multiplicative operation has precedence over the additive one:
 * `+`, `-` has lower precedence than `*`, `/`, `%`

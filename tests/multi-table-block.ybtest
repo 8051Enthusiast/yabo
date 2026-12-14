@@ -14,7 +14,7 @@ export
 fun ~test = {
   x: ~
   y: ~
-  let tab = get_table(x != 0)
+  let tab = get_table(bool(<> x != 0))
   let return = (
     let zero = tab.zero(y)
     let one = tab.one(y)

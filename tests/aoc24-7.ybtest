@@ -6,12 +6,12 @@ import text
 
 fun ~calc(total: int, acc: int) = {
   case
-  | if /$/, let return = when?(total == acc) then total
+  | if /$/, let return = (total == acc) then total
   | if / /, n: if text.num
     case
     | return: if calc(total, acc + n)
     | return: if calc(total, acc * n)
-    | return: if calc(total, acc * math.ipow(10, span n.sizeof) + n)
+    | return: if calc(total, acc * math.ipow!(10, span n.sizeof) + n)
   \ \
 }
 

@@ -103,7 +103,7 @@ def dir_entry = [32] |> {
   | long: if long_entry
   | short: short_entry
     case
-    | if assert(short.attr & 0x10 != 0)
+    | if pure(short.attr & 0x10 != 0)
       # we have a subdirectory
       let subdir = parse_block(short.cluster, dir_entries)
     | # otherwise it's a regular file

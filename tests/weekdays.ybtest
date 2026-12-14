@@ -13,7 +13,7 @@ def fixed_num = {
     let fract_len = list.len(fract ~> list.list(u8 is !eof))
     # use 3 digits behind comma
     let return = whole * 1000 +
-                 math.ipow(10, 3 - fract_len) * fract_val
+                 math.ipow!(10, 3 - fract_len) * fract_val
   # no fractional part
   | let return = whole * 1000
   \

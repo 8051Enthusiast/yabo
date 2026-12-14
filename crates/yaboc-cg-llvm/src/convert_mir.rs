@@ -656,7 +656,14 @@ impl<'llvm, 'comp, 'r> MirTranslator<'llvm, 'comp, 'r> {
         self.cg.build_i64_load(ptr, "load_int")
     }
 
-    fn comp(&mut self, ret: PlaceRef, op: Comp, left: PlaceRef, right: PlaceRef) -> IResult<()> {
+    fn comp(
+        &mut self,
+        ret: PlaceRef,
+        op: Comp,
+        left: PlaceRef,
+        right: PlaceRef,
+        ctrl: ControlFlow,
+    ) -> IResult<()> {
         let lhs = self.build_int_load(left)?;
         let rhs = self.build_int_load(right)?;
         let op = match op {
@@ -667,14 +674,16 @@ impl<'llvm, 'comp, 'r> MirTranslator<'llvm, 'comp, 'r> {
             Comp::Uneq => IntPredicate::NE,
             Comp::Equals => IntPredicate::EQ,
         };
+        let next = self.bb(ctrl.next);
+        let bt = self.bb(ctrl
+            .backtrack
+            .expect("comparison ctrl should have a backtrack"));
         let comp_res = self.cg.builder.build_int_compare(op, lhs, rhs, "comp")?;
-        let zext_res = self.cg.builder.build_int_z_extend(
-            comp_res,
-            self.cg.llvm.i8_type(),
-            "zext_bool_to_u8",
-        )?;
-        let ret_ptr = self.build_typed_place_ptr(ret)?;
-        self.cg.builder.build_store(ret_ptr, zext_res)?;
+        let ret_ptr = self.place_ptr(ret)?;
+        self.cg.builder.build_store(ret_ptr, lhs)?;
+        self.cg
+            .builder
+            .build_conditional_branch(comp_res, next, bt)?;
         Ok(())
     }
 
@@ -976,7 +985,7 @@ impl<'llvm, 'comp, 'r> MirTranslator<'llvm, 'comp, 'r> {
         match ins {
             MirInstr::IntBin(ret, op, left, right) => self.int_bin(ret, op, left, right),
             MirInstr::IntUn(ret, op, right) => self.int_un(ret, op, right),
-            MirInstr::Comp(ret, op, left, right) => self.comp(ret, op, left, right),
+            MirInstr::Comp(ret, op, left, right, ctrl) => self.comp(ret, op, left, right, ctrl),
             MirInstr::ConstVal(ret, val) => self.store_val(ret, val),
             MirInstr::ConstBytes(ret, str) => self.store_bytes(ret, &str),
             MirInstr::ParseCall(ret, retlen, _, _, arg, fun, ctrl) => self.parse_call(

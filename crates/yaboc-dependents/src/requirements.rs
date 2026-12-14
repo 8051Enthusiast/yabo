@@ -71,15 +71,13 @@ pub fn expr_reqs(
                         // the value of the lhs is ignored, so we only need backtracking
                         lhs_mat = bt_to_bt;
                     }
+                    LesserEq | Lesser | GreaterEq | Greater | Uneq | Equals => {
+                        lhs_mat |= bt_to_val;
+                        rhs_mat |= bt_to_val;
+                    }
                     And
                     | Xor
                     | Or
-                    | LesserEq
-                    | Lesser
-                    | GreaterEq
-                    | Greater
-                    | Uneq
-                    | Equals
                     | ShiftR
                     | ShiftL
                     | Minus

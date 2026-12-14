@@ -172,7 +172,7 @@ impl<'a> StrictnessCtx<'a> {
         let (a, b) = match ins {
             MirInstr::IntBin(ret, _, _, _)
             | MirInstr::IntUn(ret, _, _)
-            | MirInstr::Comp(ret, _, _, _)
+            | MirInstr::Comp(ret, _, _, _, _)
             | MirInstr::ConstVal(ret, _)
             | MirInstr::ConstBytes(ret, _)
             | MirInstr::GetAddr(ret, _, _)
@@ -209,7 +209,7 @@ impl<'a> StrictnessCtx<'a> {
         };
         match ins {
             MirInstr::IntBin(_, _, a, b)
-            | MirInstr::Comp(_, _, a, b)
+            | MirInstr::Comp(_, _, a, b, _)
             | MirInstr::Span(_, a, b, _)
             | MirInstr::Range(_, a, b, _)
             | MirInstr::ParseCall(_, _, _, _, a, b, _) => {

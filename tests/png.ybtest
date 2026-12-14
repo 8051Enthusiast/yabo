@@ -22,7 +22,7 @@ def chunk[T](ty: ~[]u8, data_parser: ~T) = {
   type: if [4] |> ty
   value: expect [length] |> data_parser
   crc: u32b
-  let crc_valid = crc32(span type..value) == crc
+  let crc_valid = (crc32(span type..value) == crc) then true else false
 }
 
 def head = {

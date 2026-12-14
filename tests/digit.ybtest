@@ -2,7 +2,7 @@
 fun ~digit(base: int) = {
   x: ~
   let value = x if 0x30..0x39 - 0x30
-  let _ = (base > value) if true
+  let _ = base > value
 }
 
 export

@@ -294,7 +294,7 @@ impl<'a> ExpressionBuildCtx<'a> {
                 Origin::Expr(expr_id, idx),
                 ty,
                 bt.can_backtrack(),
-                silent || !reachable[idx.as_usize()],
+                silent || !(reachable[idx.as_usize()]),
             )
         });
         expr.try_fold(|(expr, (orig, ty, bt, silent))| -> SResult<(bool, u32)> {
@@ -372,16 +372,21 @@ impl<'a> ExpressionBuildCtx<'a> {
                         orig,
                     ),
                     ValBinOp::Then => self.push(Instruction::Copy(rhs), *ty, orig),
-                    ValBinOp::Range
-                    | ValBinOp::And
-                    | ValBinOp::Xor
-                    | ValBinOp::Or
-                    | ValBinOp::LesserEq
+                    ValBinOp::LesserEq
                     | ValBinOp::Lesser
                     | ValBinOp::GreaterEq
                     | ValBinOp::Greater
                     | ValBinOp::Uneq
-                    | ValBinOp::Equals
+                    | ValBinOp::Equals => {
+                        if !silent {
+                            self.push(Instruction::Fail, *ty, orig)?;
+                        }
+                        self.push(Instruction::Copy(lhs), *ty, orig)
+                    }
+                    ValBinOp::Range
+                    | ValBinOp::And
+                    | ValBinOp::Xor
+                    | ValBinOp::Or
                     | ValBinOp::ShiftR
                     | ValBinOp::ShiftL
                     | ValBinOp::Minus

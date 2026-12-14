@@ -25,7 +25,7 @@ def nud = {
 def led(min_prec: int, lhs: int) = {
   case
   | let op = <op_prec, op_char> {
-      if when?(op_prec >= min_prec) then token(parse.byteval(op_char))
+      if (op_prec >= min_prec) then token(parse.byteval(op_char))
     }
 
     case
@@ -40,7 +40,7 @@ def led(min_prec: int, lhs: int) = {
       let res = lhs * rhs
     | if op(2, '^')
       rhs: expect expr(2)
-      let res = math.ipow(lhs, rhs)
+      let res = math.ipow!(lhs, rhs)
     \
     return: led(min_prec, res)
   | let return = lhs

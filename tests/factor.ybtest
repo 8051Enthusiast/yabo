@@ -1,9 +1,9 @@
 ====[ source code ]====
 import text
 import parse
-def factor_impl(n: int, p: int) = (when?(n % p == 0) else when?(p > n)) then {
+def factor_impl(n: int, p: int) = ((n % p == 0) else (p > n)) then {
   case
-  | when?(n < p) then nil
+  | (n < p) then nil
   | let factor = p
     next: factor_impl(n / p, p)
   \
